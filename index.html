@@ -142,6 +142,10 @@
     .other-models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
     .other-model{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
     .other-model h3{margin:0 0 7px;font-size:18px}.other-model p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .other-model{overflow:hidden;padding:0 0 18px}
+    .other-model h3,.other-model p,.other-model strong,.other-model .trim-select{margin-right:18px;margin-left:18px}
+    .other-model .model-photo{display:block;width:100%;height:190px;object-fit:cover;background:#f1f2ef;margin-bottom:15px}
+    .other-model .trim-select{width:calc(100% - 36px)}
     .other-model strong{display:block;font-size:17px;margin-bottom:13px}
     @media(max-width:850px){.other-models{grid-template-columns:repeat(2,1fr)}}
     @media(max-width:560px){.other-models{grid-template-columns:1fr}}
@@ -166,7 +170,7 @@
           <div class="eyebrow"><span class="dot"></span> GRANDE PANDA · MADE IN ALGERIA</div>
           <h1>فيات <span>Grande</span><br>Panda</h1>
           <p class="hero-copy">تصميم أيقوني بروح عصرية، مساحة مريحة للعائلة وتجهيزات عملية لكل يوم. اكتشف الفئات المتوفرة واحسب قيمة قسطك الشهري حسب المدة التي تناسبك.</p>
-          <div class="hero-price"><div><small>السعر يبدأ من</small><div class="amount">2,949,000 دج</div></div><div class="price-tag">دفعة أولى محددة<br><b>200,000 دج</b></div></div>
+          <div class="hero-price"><div><small>السعر يبدأ من</small><div class="amount">2,749,000 دج</div></div><div class="price-tag">دفعة أولى محددة<br><b>200,000 دج</b></div></div>
           <div class="hero-actions"><a class="btn" href="#calculator">احسب القسط الشهري <span>←</span></a><a class="btn outline" href="#documents">شروط التسجيل</a></div>
           <div class="trust-row"><span><b class="check">✓</b> 4 مدد للتقسيط</span><span><b class="check">✓</b> دون فوائد أو هوامش حسب العرض</span><span><b class="check">✓</b> تواصل مباشر عبر واتساب</span></div>
         </div>
@@ -209,7 +213,7 @@
           </article>
           <article class="trim-card" id="card-prima">
             <div class="trim-image"><img src="https://www.fiat.dz/content/dam/fiat2023/dz/colorizer/panda/s1-a1-b1.jpg" alt="Grande Panda La Prima" loading="lazy"></div>
-            <div class="trim-body"><div class="trim-top"><div><h3>Grande Panda La Prima</h3><small>الفئة الأعلى تجهيزًا</small></div><div class="trim-price">3,299,000 دج</div></div><div class="trim-points"><span class="pill">مصابيح LED</span><span class="pill">كاميرا خلفية</span><span class="pill">حساسات أمامية وخلفية</span><span class="pill">شاشة 10.25 بوصة</span></div><button class="trim-select" type="button" data-model="prima">اختيار هذه الفئة</button></div>
+            <div class="trim-body"><div class="trim-top"><div><h3>Grande Panda La Prima</h3><small>الفئة الأعلى تجهيزًا</small></div><div class="trim-price">3,149,000 دج</div></div><div class="trim-points"><span class="pill">مصابيح LED</span><span class="pill">كاميرا خلفية</span><span class="pill">حساسات أمامية وخلفية</span><span class="pill">شاشة 10.25 بوصة</span></div><button class="trim-select" type="button" data-model="prima">اختيار هذه الفئة</button></div>
           </article>
         </div>
       </div>
@@ -220,12 +224,12 @@
       <div class="container">
         <div class="section-head"><div><div class="kicker">AUTRES MODÈLES FIAT</div><h2>طرازات FIAT الأخرى</h2></div><p>تعرّف على مجموعة من الطرازات الأخرى. الأسعار التالية إرشادية وتحتاج إلى تأكيد التوفر والسعر النهائي قبل أي التزام.</p></div>
         <div class="other-models">
-          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo 1.4</p><strong>2,699,000 دج</strong><button class="trim-select" type="button" data-model="tipo">احسب القسط</button></article>
-          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo City 1.4</p><strong>2,819,000 دج</strong><button class="trim-select" type="button" data-model="tipo-city">احسب القسط</button></article>
-          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo Life 1.4</p><strong>2,919,000 دج</strong><button class="trim-select" type="button" data-model="tipo-life">احسب القسط</button></article>
-          <article class="other-model"><h3>Fiat 500</h3><p>500 Cult LOCAL</p><strong>2,179,000 دج</strong><button class="trim-select" type="button" data-model="500-cult">احسب القسط</button></article>
-          <article class="other-model"><h3>Fiat 500</h3><p>500 Dolcevita LOCAL</p><strong>2,359,000 دج</strong><button class="trim-select" type="button" data-model="500-dolcevita">احسب القسط</button></article>
-          <article class="other-model"><h3>Fiat Doblò</h3><p>Doblò Panorama Street</p><strong>3,869,000 دج</strong><button class="trim-select" type="button" data-model="doblo">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://cdn8.ouedkniss.com/500/medias/announcements/images/8qO8E5/pwDO12LON2LcVLpfGNDuS5mQxipPFOfU7exOOvg1.jpg" alt="Fiat Tipo Sedan" loading="lazy"><h3>Fiat Tipo Sedan</h3><p>Tipo 1.4</p><strong>2,699,000 دج</strong><button class="trim-select" type="button" data-model="tipo">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://cdn8.ouedkniss.com/500/medias/announcements/images/8qO8E5/pwDO12LON2LcVLpfGNDuS5mQxipPFOfU7exOOvg1.jpg" alt="Fiat Tipo City" loading="lazy"><h3>Fiat Tipo Sedan</h3><p>Tipo City 1.4</p><strong>2,819,000 دج</strong><button class="trim-select" type="button" data-model="tipo-city">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://cdn8.ouedkniss.com/500/medias/announcements/images/8qO8E5/pwDO12LON2LcVLpfGNDuS5mQxipPFOfU7exOOvg1.jpg" alt="Fiat Tipo Life" loading="lazy"><h3>Fiat Tipo Sedan</h3><p>Tipo Life 1.4</p><strong>2,919,000 دج</strong><button class="trim-select" type="button" data-model="tipo-life">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://cdn9.ouedkniss.com/500/medias/announcements/images/BXEBW/I1RegDB10siXv7eNQ23gx4kgd1LaaHoYYcgvJBj5.jpg" alt="Fiat 500 Cult LOCAL" loading="lazy"><h3>Fiat 500</h3><p>500 Cult LOCAL</p><strong>2,179,000 دج</strong><button class="trim-select" type="button" data-model="500-cult">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://www.zagamefiat.com.au/media-files/inventory/65a686e5-e345-430d-b802-90e825d06601/086ffa0b-c594-4fdc-9a75-78c030b50af5/large-image.jpg" alt="Fiat 500 Dolcevita" loading="lazy"><h3>Fiat 500</h3><p>500 Dolcevita LOCAL</p><strong>2,359,000 دج</strong><button class="trim-select" type="button" data-model="500-dolcevita">احسب القسط</button></article>
+          <article class="other-model"><img class="model-photo" src="https://www.fiat.dz/content/dam/fiat2023/dz/colorizer/doblo-vitre/street/mobile.png" alt="Fiat Doblò Panorama Street" loading="lazy"><h3>Fiat Doblò</h3><p>Doblò Panorama Street · 16 بوصة / 17 بوصة</p><strong>3,869,000 – 3,999,000 دج</strong><button class="trim-select" type="button" data-model="doblo">احسب القسط ابتداءً من 3,869,000 دج</button></article>
         </div>
       </div>
     </section>
@@ -305,7 +309,7 @@
   <footer>
     <div class="container">
       <div class="footer-top"><a class="brand" href="#top"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a><span>الهاتف: 0549838067 · البريد: chinautodz16@gmail.com</span></div>
-      <div class="legal">أسعار Tipo وFiat 500 وDoblò المذكورة في هذه الصفحة إرشادية وغير ملزمة، ويجب تأكيدها مباشرة قبل التسجيل. هذه صفحة تعريفية مستقلة للتواصل والاستفسار عن عرض التسجيل والتقسيط، وليست الموقع الرسمي لشركة FIAT ولا تمثلها. أسماء الطرازات والعلامات التجارية تعود لأصحابها. الأسعار المرجعية للفئتين POP وLa Prima مأخوذة من <a class="source-link" href="https://www.fiat.dz/fr/models/grandepanda" target="_blank" rel="noopener">صفحة FIAT الجزائر</a> وقد تتغير؛ يرجى تأكيد السعر والتوفر والشروط النهائية قبل أي التزام. صور السيارة مستضافة على موقع FIAT الرسمي وتستخدم للتعريف بالطراز.</div>
+      <div class="legal">أسعار Tipo وFiat 500 المذكورة في هذه الصفحة إرشادية وغير ملزمة، ويجب تأكيدها مباشرة قبل التسجيل. سعر Doblò Panorama Street يبدأ من 3,869,000 دج ويصل إلى 3,999,000 دج حسب قياس الجنوط. هذه صفحة تعريفية مستقلة للتواصل والاستفسار عن عرض التسجيل والتقسيط، وليست الموقع الرسمي لشركة FIAT ولا تمثلها. أسماء الطرازات والعلامات التجارية تعود لأصحابها. الأسعار المرجعية للفئتين POP وLa Prima مأخوذة من <a class="source-link" href="https://www.fiat.dz/fr/models/grandepanda" target="_blank" rel="noopener">صفحة FIAT الجزائر</a> وقد تتغير؛ يرجى تأكيد السعر والتوفر والشروط النهائية قبل أي التزام. صور السيارة مستضافة على موقع FIAT الرسمي وتستخدم للتعريف بالطراز.</div>
       <div style="margin-top:14px">© <span id="year">2026</span> FIAT AUTO ALGÉRIE. جميع الحقوق محفوظة.</div>
     </div>
   </footer>
@@ -314,8 +318,8 @@
   <script>
     (() => {
       const models = {
-        pop: { name: 'Grande Panda POP', price: 2949000 },
-        prima: { name: 'Grande Panda La Prima', price: 3299000 },
+        pop: { name: 'Grande Panda POP', price: 2749000 },
+        prima: { name: 'Grande Panda La Prima', price: 3149000 },
         tipo: { name: 'Fiat Tipo 1.4', price: 2699000 },
         'tipo-city': { name: 'Fiat Tipo City 1.4', price: 2819000 },
         'tipo-life': { name: 'Fiat Tipo Life 1.4', price: 2919000 },
