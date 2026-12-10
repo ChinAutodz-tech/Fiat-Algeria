@@ -138,6 +138,14 @@
     @media(max-width:560px){
       .container{width:min(100% - 28px,1160px)}.nav{height:66px}.nav-cta{padding:10px 14px;font-size:11px}.brand{font-size:17px}.hero{padding-top:28px}.hero-grid{min-height:0}.hero-visual{min-height:280px}.hero-visual img{height:285px;border-radius:18px}.floating-note{left:0;bottom:6px;padding:10px 12px}.section{padding:56px 0}h1{font-size:43px}.hero-price .amount{font-size:24px}.image-gallery{grid-template-columns:1fr}.image-card{min-height:220px}.image-card img{height:240px}.feature-grid{gap:9px}.feature{padding:16px;min-height:130px}.feature b{font-size:13px}.trim-grid{grid-template-columns:1fr}.trim-image{height:205px}.trim-body{padding:19px}.trim-price{font-size:17px}.calc-panel,.result-panel{padding:22px}.term-options{gap:5px}.term-btn{font-size:11px;padding:11px 2px}.process-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.topbar .inner{justify-content:center;text-align:center}.topbar .right-note{display:none}.mobile-cta{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.2)}.mobile-cta .btn{width:100%;padding:15px}footer{padding-bottom:90px}
     }
+
+    .other-models{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .other-model{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+    .other-model h3{margin:0 0 7px;font-size:18px}.other-model p{font-size:12px;color:var(--muted);margin:0 0 12px}
+    .other-model strong{display:block;font-size:17px;margin-bottom:13px}
+    @media(max-width:850px){.other-models{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.other-models{grid-template-columns:1fr}}
+
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
   </style>
 </head>
@@ -146,7 +154,7 @@
   <header>
     <div class="container nav">
       <a class="brand" href="#top" aria-label="Accueil FIAT AUTO ALGÉRIE"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a>
-      <nav class="navlinks" aria-label="القائمة الرئيسية"><a href="#fiat-gallery">صور FIAT</a><a href="#features">مميزات السيارة</a><a href="#versions">الفئات والأسعار</a><a href="#calculator">حاسبة الأقساط</a><a href="#documents">ملف التسجيل</a></nav>
+      <nav class="navlinks" aria-label="القائمة الرئيسية"><a href="#fiat-gallery">صور FIAT</a><a href="#features">مميزات السيارة</a><a href="#versions">Grande Panda</a><a href="#other-models">بقية الطرازات</a><a href="#calculator">حاسبة الأقساط</a><a href="#documents">ملف التسجيل</a></nav>
       <a class="nav-cta" href="#calculator">احسب قسطك <span>←</span></a>
     </div>
   </header>
@@ -207,12 +215,27 @@
       </div>
     </section>
 
+
+    <section class="section white" id="other-models">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">AUTRES MODÈLES FIAT</div><h2>طرازات FIAT الأخرى</h2></div><p>تعرّف على مجموعة من الطرازات الأخرى. الأسعار التالية إرشادية وتحتاج إلى تأكيد التوفر والسعر النهائي قبل أي التزام.</p></div>
+        <div class="other-models">
+          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo 1.4</p><strong>2,699,000 دج</strong><button class="trim-select" type="button" data-model="tipo">احسب القسط</button></article>
+          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo City 1.4</p><strong>2,819,000 دج</strong><button class="trim-select" type="button" data-model="tipo-city">احسب القسط</button></article>
+          <article class="other-model"><h3>Fiat Tipo Sedan</h3><p>Tipo Life 1.4</p><strong>2,919,000 دج</strong><button class="trim-select" type="button" data-model="tipo-life">احسب القسط</button></article>
+          <article class="other-model"><h3>Fiat 500</h3><p>500 Cult LOCAL</p><strong>2,179,000 دج</strong><button class="trim-select" type="button" data-model="500-cult">احسب القسط</button></article>
+          <article class="other-model"><h3>Fiat 500</h3><p>500 Dolcevita LOCAL</p><strong>2,359,000 دج</strong><button class="trim-select" type="button" data-model="500-dolcevita">احسب القسط</button></article>
+          <article class="other-model"><h3>Fiat Doblò</h3><p>Doblò Panorama Street</p><strong>3,869,000 دج</strong><button class="trim-select" type="button" data-model="doblo">احسب القسط</button></article>
+        </div>
+      </div>
+    </section>
+
     <section class="section white" id="calculator">
       <div class="container">
         <div class="section-head"><div><div class="kicker">احسبها قبل التسجيل</div><h2>حاسبة التقسيط الشهري</h2></div><p>غيّر الفئة أو مدة التقسيط، وسيتم تحديث القسط تلقائيًا. الحساب مبني على توزيع المبلغ المتبقي بالتساوي دون إضافة فوائد أو هوامش.</p></div>
         <div class="calc-wrap">
           <div class="calc-panel">
-            <div class="field"><label for="model">اختر فئة السيارة</label><select id="model"><option value="pop">Grande Panda POP — 2,949,000 دج</option><option value="prima">Grande Panda La Prima — 3,299,000 دج</option></select></div>
+            <div class="field"><label for="model">اختر فئة السيارة</label><select id="model"><option value="pop">Grande Panda POP — 2,949,000 دج</option><option value="prima">Grande Panda La Prima — 3,299,000 دج</option><option value="tipo">Tipo 1.4 — 2,699,000 دج</option><option value="tipo-city">Tipo City 1.4 — 2,819,000 دج</option><option value="tipo-life">Tipo Life 1.4 — 2,919,000 دج</option><option value="500-cult">Fiat 500 Cult LOCAL — 2,179,000 دج</option><option value="500-dolcevita">Fiat 500 Dolcevita LOCAL — 2,359,000 دج</option><option value="doblo">Doblò Panorama Street — 3,869,000 دج</option></select></div>
             <div class="field"><label>مدة التقسيط</label><div class="term-options" role="group" aria-label="مدة التقسيط"><button class="term-btn" data-months="24" type="button">24 شهرًا</button><button class="term-btn" data-months="36" type="button">36 شهرًا</button><button class="term-btn active" data-months="60" type="button">60 شهرًا</button><button class="term-btn" data-months="120" type="button">120 شهرًا</button></div></div>
             <div class="field"><label for="downpayment">الدفعة الأولى</label><input id="downpayment" type="text" value="200,000 دج" readonly aria-readonly="true"><p class="muted-note">الدفعة الأولى ثابتة حسب تفاصيل العرض المرسلة إلينا.</p></div>
           </div>
@@ -262,7 +285,7 @@
                 <div class="field"><label for="customer-name">الاسم الكامل</label><input id="customer-name" name="name" placeholder="اكتب اسمك" required></div>
                 <div class="field"><label for="customer-phone">رقم الهاتف</label><input id="customer-phone" name="phone" inputmode="tel" placeholder="05xxxxxxxx" required></div>
                 <div class="field"><label for="customer-city">الولاية والبلدية</label><input id="customer-city" name="city" placeholder="مثال: قسنطينة، الخروب" required></div>
-                <div class="field"><label for="form-model">فئة السيارة</label><select id="form-model"><option value="pop">Grande Panda POP</option><option value="prima">Grande Panda La Prima</option></select></div>
+                <div class="field"><label for="form-model">فئة السيارة</label><select id="form-model"><option value="pop">Grande Panda POP</option><option value="prima">Grande Panda La Prima</option><option value="tipo">Tipo 1.4</option><option value="tipo-city">Tipo City 1.4</option><option value="tipo-life">Tipo Life 1.4</option><option value="500-cult">Fiat 500 Cult LOCAL</option><option value="500-dolcevita">Fiat 500 Dolcevita LOCAL</option><option value="doblo">Doblò Panorama Street</option></select></div>
                 <div class="field full"><label for="form-term">مدة التقسيط المطلوبة</label><select id="form-term"><option value="24">24 شهرًا</option><option value="36">36 شهرًا</option><option value="60" selected>60 شهرًا</option><option value="120">120 شهرًا</option></select></div>
                 <div class="field full"><button class="btn" type="submit" style="width:100%">متابعة عبر واتساب <span>←</span></button></div>
               </div>
@@ -282,7 +305,7 @@
   <footer>
     <div class="container">
       <div class="footer-top"><a class="brand" href="#top"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a><span>الهاتف: 0549838067 · البريد: chinautodz16@gmail.com</span></div>
-      <div class="legal">هذه صفحة تعريفية مستقلة للتواصل والاستفسار عن عرض التسجيل والتقسيط، وليست الموقع الرسمي لشركة FIAT ولا تمثلها. أسماء الطرازات والعلامات التجارية تعود لأصحابها. الأسعار المرجعية للفئتين POP وLa Prima مأخوذة من <a class="source-link" href="https://www.fiat.dz/fr/models/grandepanda" target="_blank" rel="noopener">صفحة FIAT الجزائر</a> وقد تتغير؛ يرجى تأكيد السعر والتوفر والشروط النهائية قبل أي التزام. صور السيارة مستضافة على موقع FIAT الرسمي وتستخدم للتعريف بالطراز.</div>
+      <div class="legal">أسعار Tipo وFiat 500 وDoblò المذكورة في هذه الصفحة إرشادية وغير ملزمة، ويجب تأكيدها مباشرة قبل التسجيل. هذه صفحة تعريفية مستقلة للتواصل والاستفسار عن عرض التسجيل والتقسيط، وليست الموقع الرسمي لشركة FIAT ولا تمثلها. أسماء الطرازات والعلامات التجارية تعود لأصحابها. الأسعار المرجعية للفئتين POP وLa Prima مأخوذة من <a class="source-link" href="https://www.fiat.dz/fr/models/grandepanda" target="_blank" rel="noopener">صفحة FIAT الجزائر</a> وقد تتغير؛ يرجى تأكيد السعر والتوفر والشروط النهائية قبل أي التزام. صور السيارة مستضافة على موقع FIAT الرسمي وتستخدم للتعريف بالطراز.</div>
       <div style="margin-top:14px">© <span id="year">2026</span> FIAT AUTO ALGÉRIE. جميع الحقوق محفوظة.</div>
     </div>
   </footer>
@@ -292,7 +315,13 @@
     (() => {
       const models = {
         pop: { name: 'Grande Panda POP', price: 2949000 },
-        prima: { name: 'Grande Panda La Prima', price: 3299000 }
+        prima: { name: 'Grande Panda La Prima', price: 3299000 },
+        tipo: { name: 'Fiat Tipo 1.4', price: 2699000 },
+        'tipo-city': { name: 'Fiat Tipo City 1.4', price: 2819000 },
+        'tipo-life': { name: 'Fiat Tipo Life 1.4', price: 2919000 },
+        '500-cult': { name: 'Fiat 500 Cult LOCAL', price: 2179000 },
+        '500-dolcevita': { name: 'Fiat 500 Dolcevita LOCAL', price: 2359000 },
+        doblo: { name: 'Fiat Doblò Panorama Street', price: 3869000 }
       };
       const downPayment = 200000;
       let selectedMonths = 60;
@@ -321,7 +350,7 @@
 
       modelSelect.addEventListener('change', () => {
         document.querySelectorAll('.trim-card').forEach(card => card.classList.remove('active'));
-        const selectedCard = document.getElementById(modelSelect.value === 'prima' ? 'card-prima' : 'card-pop');
+        const selectedCard = document.getElementById(modelSelect.value === 'prima' ? 'card-prima' : modelSelect.value === 'pop' ? 'card-pop' : null);
         if (selectedCard) selectedCard.classList.add('active');
         updateCalculator();
       });
@@ -339,7 +368,7 @@
           modelSelect.value = button.dataset.model;
           document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
           document.querySelectorAll('.trim-card').forEach(card => card.classList.remove('active'));
-          button.closest('.trim-card').classList.add('active');
+          if (button.closest('.trim-card')) button.closest('.trim-card').classList.add('active');
           updateCalculator();
         });
       });
