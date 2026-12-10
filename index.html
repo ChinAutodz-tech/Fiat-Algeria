@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a1d">
+  <meta name="description" content="اكتشف فيات Grande Panda واحسب قسطك الشهري مع FIAT AUTO ALGÉRIE. دفعة أولى 200,000 دج ومدد تقسيط متعددة.">
+  <title>Grande Panda | FIAT AUTO ALGÉRIE</title>
+  <style>
+    :root{
+      --ink:#171a1d; --muted:#656b70; --paper:#f5f5f1; --white:#fff;
+      --red:#e43b36; --red-dark:#c92d29; --line:#e4e5e1; --soft:#eceee9;
+      --green:#1b5a46; --shadow:0 18px 50px rgba(22,28,26,.09); --radius:22px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.75}
+    a{color:inherit;text-decoration:none}
+    button,select,input{font:inherit}
+    .container{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+    .topbar{background:var(--ink);color:#fff;font-size:12px;padding:8px 0}
+    .topbar .inner{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+    .topbar strong{color:#ffaaa5;font-weight:700}
+    header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;backdrop-filter:blur(12px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:11px;font-weight:900;font-size:20px;letter-spacing:-.6px}
+    .brand-mark{width:40px;height:40px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:0;position:relative;overflow:hidden}
+    .brand-mark:after{content:"";position:absolute;bottom:0;right:0;left:0;height:4px;background:var(--red)}
+    .brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.8px;line-height:1.2}
+    .navlinks{display:flex;align-items:center;gap:26px;font-size:13px;color:#464b4e}
+    .navlinks a:hover{color:var(--red)}
+    .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 21px;background:var(--red);color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.2s ease}
+    .nav-cta:hover,.btn:hover{background:var(--red-dark);transform:translateY(-2px)}
+    .btn.dark{background:var(--ink)}.btn.dark:hover{background:#30363a}
+    .btn.outline{background:transparent;color:var(--ink);border:1px solid #cfd2cd}.btn.outline:hover{background:#fff}
+    .hero{padding:42px 0 34px;background:linear-gradient(135deg,#f7f7f3 0%,#eceee9 100%);overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:.88fr 1.12fr;align-items:center;gap:38px;min-height:470px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:800;letter-spacing:.2px}
+    .dot{width:8px;height:8px;background:var(--red);border-radius:50%;display:inline-block;box-shadow:0 0 0 5px rgba(228,59,54,.1)}
+    h1{font-size:clamp(38px,5vw,66px);line-height:1.12;margin:18px 0 14px;letter-spacing:-2px}
+    h1 span{color:var(--red)}
+    .hero-copy{max-width:500px;color:#5f6568;font-size:15px;margin:0 0 24px}
+    .hero-price{display:flex;align-items:center;gap:14px;margin:23px 0 26px;flex-wrap:wrap}
+    .hero-price .amount{font-size:28px;font-weight:900;letter-spacing:-1px}
+    .hero-price small{font-size:11px;color:var(--muted);display:block}
+    .price-tag{background:#fff;padding:9px 15px;border:1px solid var(--line);border-radius:13px;font-size:11px;color:#50565a}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-visual{position:relative;min-height:440px;display:flex;align-items:center;justify-content:center}
+    .hero-visual:before{content:"";position:absolute;width:min(90%,480px);aspect-ratio:1;border-radius:50%;background:#e3e6df;right:3%;top:2%;}
+    .hero-visual img{position:relative;width:min(100%,520px);height:440px;object-fit:cover;object-position:center 65%;border-radius:24px;mix-blend-mode:multiply;filter:saturate(.88);box-shadow:var(--shadow)}
+    .floating-note{position:absolute;left:0;bottom:20px;background:#fff;border-radius:16px;padding:14px 18px;box-shadow:var(--shadow);font-size:12px;max-width:180px}
+    .floating-note b{font-size:17px;display:block}
+    .trust-row{display:flex;gap:24px;flex-wrap:wrap;margin-top:25px;color:#666e6f;font-size:11px}
+    .trust-row span{display:flex;align-items:center;gap:7px}.check{color:var(--green);font-weight:900;font-size:15px}
+    .section{padding:78px 0}
+    .section.white{background:#fff}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:30px}
+    .kicker{font-size:11px;color:var(--red);font-weight:900;letter-spacing:1.3px}
+    h2{font-size:clamp(28px,3vw,40px);line-height:1.2;margin:8px 0 0;letter-spacing:-1px}
+    .section-head p{max-width:450px;color:var(--muted);font-size:13px;margin:0}
+    .feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+    .feature{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px 20px;min-height:145px}
+    .feature .symbol{width:38px;height:38px;border-radius:12px;background:#fce9e7;color:var(--red);display:grid;place-items:center;font-size:17px;margin-bottom:15px;font-weight:900}
+    .feature b{font-size:16px;display:block}.feature p{font-size:11px;color:var(--muted);margin:4px 0 0}
+    .trim-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .trim-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.2s}
+    .trim-card.active{border:2px solid var(--red);box-shadow:var(--shadow)}
+    .trim-image{height:250px;background:linear-gradient(145deg,#f4f4f1,#e8eae5);display:flex;align-items:center;justify-content:center;padding:18px}
+    .trim-image img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply}
+    .trim-body{padding:24px}
+    .trim-top{display:flex;justify-content:space-between;gap:15px;align-items:start}
+    .trim-top h3{font-size:22px;margin:0}.trim-top small{color:var(--muted);font-size:11px}
+    .trim-price{font-size:20px;font-weight:900;white-space:nowrap}
+    .trim-points{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px}
+    .pill{background:#f1f2ef;color:#535a5b;border-radius:999px;padding:6px 11px;font-size:10px}
+    .trim-select{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;color:var(--ink);font-weight:800;cursor:pointer}
+    .calc-wrap{display:grid;grid-template-columns:1fr .95fr;gap:20px;align-items:stretch}
+    .calc-panel,.result-panel{border-radius:var(--radius);padding:30px}
+    .calc-panel{background:#fff;border:1px solid var(--line)}
+    .result-panel{background:var(--ink);color:#fff;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+    .result-panel:after{content:"";position:absolute;width:270px;height:270px;border:1px solid rgba(255,255,255,.08);border-radius:50%;left:-100px;bottom:-120px;box-shadow:0 0 0 30px rgba(255,255,255,.025),0 0 0 60px rgba(255,255,255,.02)}
+    .field{margin-bottom:24px}.field label{font-weight:800;font-size:13px;display:block;margin-bottom:9px}
+    .field select,.field input{width:100%;border:1px solid #dfe2dd;border-radius:12px;padding:13px 14px;background:#fafbf9;outline:none;color:var(--ink)}
+    .field select:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,59,54,.09)}
+    .term-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .term-btn{border:1px solid var(--line);background:#fafbf9;border-radius:12px;padding:12px 4px;font-weight:800;cursor:pointer;color:#565d60;font-size:12px}
+    .term-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+    .muted-note{color:var(--muted);font-size:10px;margin:8px 0 0}
+    .result-label{color:#bdc3c2;font-size:12px;position:relative;z-index:1}
+    .monthly{font-size:clamp(34px,4vw,48px);font-weight:900;line-height:1.3;letter-spacing:-1.5px;margin:4px 0;position:relative;z-index:1}
+    .result-sub{color:#c4c9c8;font-size:11px;position:relative;z-index:1}
+    .result-divider{height:1px;background:rgba(255,255,255,.13);margin:22px 0;position:relative;z-index:1}
+    .result-lines{display:grid;gap:11px;position:relative;z-index:1}
+    .result-line{display:flex;justify-content:space-between;gap:15px;font-size:12px;color:#c7cdcb}.result-line b{color:#fff}
+    .calc-disclaimer{font-size:10px;color:#aeb5b2;margin-top:20px;position:relative;z-index:1}
+    .process-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;counter-reset:steps}
+    .process{background:#f7f8f5;border:1px solid var(--line);border-radius:18px;padding:24px;counter-increment:steps}
+    .process:before{content:"0" counter(steps);display:block;color:var(--red);font-size:13px;font-weight:900;margin-bottom:18px}
+    .process b{font-size:15px}.process p{font-size:11px;color:var(--muted);margin:6px 0 0}
+    .docs-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:30px;align-items:start}
+    .docs-intro{background:var(--ink);color:#fff;border-radius:var(--radius);padding:30px;position:sticky;top:105px}
+    .docs-intro h3{font-size:24px;line-height:1.35;margin:0 0 12px}.docs-intro p{color:#c4cac7;font-size:12px;margin:0 0 20px}
+    .time-chip{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:8px 13px;color:#fff;font-size:11px}
+    .doc-list{display:grid;gap:10px}
+    .doc-item{display:flex;align-items:center;gap:14px;background:#fff;border:1px solid var(--line);border-radius:15px;padding:17px}
+    .doc-icon{flex:0 0 39px;width:39px;height:39px;background:#fce9e7;color:var(--red);border-radius:12px;display:grid;place-items:center;font-weight:900}
+    .doc-item b{font-size:13px}.doc-item small{display:block;color:var(--muted);font-size:10px}
+    .important{margin-top:18px;padding:16px 18px;border:1px solid #f1d4d1;background:#fff7f6;color:#773c38;border-radius:14px;font-size:11px}
+    .contact-section{background:#f0f1ed}
+    .contact-grid{display:grid;grid-template-columns:1fr .9fr;gap:22px;align-items:start}
+    .contact-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:28px}
+    .contact-card h3{font-size:21px;margin:0 0 6px}.contact-card>p{font-size:11px;color:var(--muted);margin:0 0 22px}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .form-grid .field{margin:0}.form-grid .full{grid-column:1/-1}
+    .form-grid label{font-size:11px}.form-grid input,.form-grid select{font-size:12px;padding:12px}
+    .contact-info{background:var(--ink);color:#fff;border-radius:var(--radius);padding:30px}
+    .contact-info h3{font-size:23px;margin:0 0 8px}.contact-info>p{font-size:12px;color:#c1c7c4;margin:0 0 25px}
+    .contact-line{display:flex;gap:13px;align-items:center;padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
+    .contact-line .circle{width:39px;height:39px;border-radius:12px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:#fff}
+    .contact-line small{color:#aeb7b2;display:block;font-size:10px}.contact-line b{font-size:13px;direction:ltr;display:block;text-align:right}
+    .image-gallery{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+    .image-card{display:block;position:relative;overflow:hidden;border-radius:22px;background:#e9ebe6;min-height:260px;border:1px solid var(--line);box-shadow:var(--shadow)}
+    .image-card img{display:block;width:100%;height:330px;object-fit:cover;transition:transform .35s ease}
+    .image-card:hover img{transform:scale(1.025)}
+    .image-card figcaption{position:absolute;right:18px;bottom:18px;left:18px;padding:14px 16px;border-radius:14px;background:rgba(20,24,25,.82);color:#fff;backdrop-filter:blur(8px)}
+    .image-card figcaption b{display:block;font-size:15px}.image-card figcaption span{display:block;color:#d5dcda;font-size:11px;margin-top:3px}
+    .contact-info .btn{width:100%;margin-top:18px;background:#1da96a}
+    footer{background:#121517;color:#aeb5b2;padding:30px 0;font-size:10px}
+    .footer-top{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+    footer .brand{color:#fff;font-size:16px}footer .brand small{color:#929b96}
+    .legal{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;line-height:1.9}
+    .source-link{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .mobile-cta{display:none}
+    @media(max-width:850px){
+      .navlinks{display:none}.hero-grid{grid-template-columns:1fr;gap:15px}.hero-copy{max-width:650px}.hero-visual{min-height:350px}.hero-visual img{height:360px;width:min(100%,600px)}
+      .feature-grid{grid-template-columns:repeat(2,1fr)}.image-card img{height:280px}.calc-wrap,.docs-layout,.contact-grid{grid-template-columns:1fr}.docs-intro{position:static}.section-head{display:block}.section-head p{margin-top:12px}.process-grid{grid-template-columns:1fr 1fr}
+    }
+    @media(max-width:560px){
+      .container{width:min(100% - 28px,1160px)}.nav{height:66px}.nav-cta{padding:10px 14px;font-size:11px}.brand{font-size:17px}.hero{padding-top:28px}.hero-grid{min-height:0}.hero-visual{min-height:280px}.hero-visual img{height:285px;border-radius:18px}.floating-note{left:0;bottom:6px;padding:10px 12px}.section{padding:56px 0}h1{font-size:43px}.hero-price .amount{font-size:24px}.image-gallery{grid-template-columns:1fr}.image-card{min-height:220px}.image-card img{height:240px}.feature-grid{gap:9px}.feature{padding:16px;min-height:130px}.feature b{font-size:13px}.trim-grid{grid-template-columns:1fr}.trim-image{height:205px}.trim-body{padding:19px}.trim-price{font-size:17px}.calc-panel,.result-panel{padding:22px}.term-options{gap:5px}.term-btn{font-size:11px;padding:11px 2px}.process-grid{grid-template-columns:1fr}.form-grid{grid-template-columns:1fr}.form-grid .full{grid-column:auto}.topbar .inner{justify-content:center;text-align:center}.topbar .right-note{display:none}.mobile-cta{display:flex;position:fixed;bottom:12px;left:12px;right:12px;z-index:30;box-shadow:0 10px 30px rgba(0,0,0,.2)}.mobile-cta .btn{width:100%;padding:15px}footer{padding-bottom:90px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container inner"><span><strong>عرض التسجيل:</strong> دراسة الملف خلال 48 ساعة حسب الشروط</span><span class="right-note">خدمة معلومات وتسجيل مستقلة · الجزائر</span></div></div>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Accueil FIAT AUTO ALGÉRIE"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a>
+      <nav class="navlinks" aria-label="القائمة الرئيسية"><a href="#fiat-gallery">صور FIAT</a><a href="#features">مميزات السيارة</a><a href="#versions">الفئات والأسعار</a><a href="#calculator">حاسبة الأقساط</a><a href="#documents">ملف التسجيل</a></nav>
+      <a class="nav-cta" href="#calculator">احسب قسطك <span>←</span></a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> GRANDE PANDA · MADE IN ALGERIA</div>
+          <h1>فيات <span>Grande</span><br>Panda</h1>
+          <p class="hero-copy">تصميم أيقوني بروح عصرية، مساحة مريحة للعائلة وتجهيزات عملية لكل يوم. اكتشف الفئات المتوفرة واحسب قيمة قسطك الشهري حسب المدة التي تناسبك.</p>
+          <div class="hero-price"><div><small>السعر يبدأ من</small><div class="amount">2,949,000 دج</div></div><div class="price-tag">دفعة أولى محددة<br><b>200,000 دج</b></div></div>
+          <div class="hero-actions"><a class="btn" href="#calculator">احسب القسط الشهري <span>←</span></a><a class="btn outline" href="#documents">شروط التسجيل</a></div>
+          <div class="trust-row"><span><b class="check">✓</b> 4 مدد للتقسيط</span><span><b class="check">✓</b> دون فوائد أو هوامش حسب العرض</span><span><b class="check">✓</b> تواصل مباشر عبر واتساب</span></div>
+        </div>
+        <div class="hero-visual">
+          <img src="https://www.fiat.dz/content/dam/fiat2023/dz/dz/panda/kv/fr/mobile.png" alt="فيات Grande Panda في صورة ترويجية" fetchpriority="high">
+          <div class="floating-note"><b>Grande Panda</b>أناقة عملية ومساحة للعائلة</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="fiat-gallery">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">FIAT EN IMAGES</div><h2>اكتشف عالم FIAT</h2></div><p>صور مختارة من عالم فيات، مع التركيز على التصميم والهوية العصرية للعلامة.</p></div>
+        <div class="image-gallery">
+          <a class="image-card" href="https://i.ytimg.com/vi_webp/C8mKNT5D1c4/sddefault.webp" target="_blank" rel="noopener" aria-label="فتح صورة Grande Panda"><img src="https://i.ytimg.com/vi_webp/C8mKNT5D1c4/sddefault.webp" alt="Grande Panda jaune dans une rue" loading="lazy" decoding="async"><figcaption><b>Grande Panda</b><span>تصميم عصري وحضور مميز على الطريق</span></figcaption></a>
+          <a class="image-card" href="https://www.fiat.com/content/dam/fiat2023/cross/homepage/canvas/salone-auto-paris/mobile.jpg" target="_blank" rel="noopener" aria-label="فتح صورة FIAT News"><img src="https://www.fiat.com/content/dam/fiat2023/cross/homepage/canvas/salone-auto-paris/mobile.jpg" alt="FIAT News – visuel éditorial de la marque" loading="lazy" decoding="async"><figcaption><b>FIAT News</b><span>من أخبار وعالم علامة FIAT</span></figcaption></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="features">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">مصممة للحياة اليومية</div><h2>كل ما تحتاجه في سيارة واحدة</h2></div><p>تجمع Grande Panda بين الحجم العملي والتصميم العصري وتجهيزات الراحة والسلامة.</p></div>
+        <div class="feature-grid">
+          <article class="feature"><div class="symbol">1.2</div><b>محرك بنزين</b><p>سعة 1.2 لتر بقوة 72 حصانًا</p></article>
+          <article class="feature"><div class="symbol">5</div><b>علبة يدوية</b><p>ناقل حركة يدوي بخمس سرعات BVM5</p></article>
+          <article class="feature"><div class="symbol">5</div><b>خمسة مقاعد</b><p>مساحة داخلية مريحة للعائلة</p></article>
+          <article class="feature"><div class="symbol">361</div><b>صندوق واسع</b><p>سعة صندوق الأمتعة 361 لترًا</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="versions">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">اختر النسخة المناسبة</div><h2>فئات Grande Panda</h2></div><p>اختر الفئة لمشاهدة سعرها ثم انتقل إلى الحاسبة لمعرفة القسط الشهري وفق مدة التقسيط.</p></div>
+        <div class="trim-grid">
+          <article class="trim-card active" id="card-pop">
+            <div class="trim-image"><img src="https://www.fiat.dz/content/dam/fiat2023/dz/dz/panda/s1-a2-b1.jpg" alt="Grande Panda POP" loading="lazy"></div>
+            <div class="trim-body"><div class="trim-top"><div><h3>Grande Panda POP</h3><small>الفئة الأساسية</small></div><div class="trim-price">2,949,000 دج</div></div><div class="trim-points"><span class="pill">جنوط 16 بوصة</span><span class="pill">شاشة رقمية 10 بوصة</span><span class="pill">أنظمة سلامة</span></div><button class="trim-select" type="button" data-model="pop">اختيار هذه الفئة</button></div>
+          </article>
+          <article class="trim-card" id="card-prima">
+            <div class="trim-image"><img src="https://www.fiat.dz/content/dam/fiat2023/dz/colorizer/panda/s1-a1-b1.jpg" alt="Grande Panda La Prima" loading="lazy"></div>
+            <div class="trim-body"><div class="trim-top"><div><h3>Grande Panda La Prima</h3><small>الفئة الأعلى تجهيزًا</small></div><div class="trim-price">3,299,000 دج</div></div><div class="trim-points"><span class="pill">مصابيح LED</span><span class="pill">كاميرا خلفية</span><span class="pill">حساسات أمامية وخلفية</span><span class="pill">شاشة 10.25 بوصة</span></div><button class="trim-select" type="button" data-model="prima">اختيار هذه الفئة</button></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="calculator">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">احسبها قبل التسجيل</div><h2>حاسبة التقسيط الشهري</h2></div><p>غيّر الفئة أو مدة التقسيط، وسيتم تحديث القسط تلقائيًا. الحساب مبني على توزيع المبلغ المتبقي بالتساوي دون إضافة فوائد أو هوامش.</p></div>
+        <div class="calc-wrap">
+          <div class="calc-panel">
+            <div class="field"><label for="model">اختر فئة السيارة</label><select id="model"><option value="pop">Grande Panda POP — 2,949,000 دج</option><option value="prima">Grande Panda La Prima — 3,299,000 دج</option></select></div>
+            <div class="field"><label>مدة التقسيط</label><div class="term-options" role="group" aria-label="مدة التقسيط"><button class="term-btn" data-months="24" type="button">24 شهرًا</button><button class="term-btn" data-months="36" type="button">36 شهرًا</button><button class="term-btn active" data-months="60" type="button">60 شهرًا</button><button class="term-btn" data-months="120" type="button">120 شهرًا</button></div></div>
+            <div class="field"><label for="downpayment">الدفعة الأولى</label><input id="downpayment" type="text" value="200,000 دج" readonly aria-readonly="true"><p class="muted-note">الدفعة الأولى ثابتة حسب تفاصيل العرض المرسلة إلينا.</p></div>
+          </div>
+          <div class="result-panel" aria-live="polite">
+            <div><div class="result-label">القسط الشهري التقديري</div><div class="monthly" id="monthly">45,817 دج</div><div class="result-sub" id="term-label">لمدة 60 شهرًا · Grande Panda POP</div><div class="result-divider"></div><div class="result-lines"><div class="result-line"><span>سعر السيارة</span><b id="price-result">2,949,000 دج</b></div><div class="result-line"><span>الدفعة الأولى</span><b>200,000 دج</b></div><div class="result-line"><span>المبلغ المتبقي</span><b id="remaining">2,749,000 دج</b></div></div></div>
+            <div><p class="calc-disclaimer">نتيجة تقريبية بالدينار الجزائري، محسوبة بقسمة المبلغ المتبقي على عدد الأشهر. قد يُعدّل آخر قسط بفارق التقريب. لا تعتمد الحاسبة كعقد نهائي قبل تأكيد السعر وشروط التسجيل.</p><a class="btn" id="calc-whatsapp" href="https://wa.me/213549838067" target="_blank" rel="noopener">اطلب تأكيد هذا القسط عبر واتساب <span>←</span></a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="steps">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">خطوات واضحة</div><h2>كيف يتم التسجيل؟</h2></div><p>اتبع الخطوات التالية لإرسال ملفك ومعرفة نتيجة الدراسة قبل دفع الدفعة الأولى.</p></div>
+        <div class="process-grid">
+          <article class="process"><b>حضّر ملف التسجيل</b><p>اجمع الوثائق المطلوبة الموضحة أدناه وتأكد من وضوحها واكتمالها.</p></article>
+          <article class="process"><b>دراسة الملف خلال 48 ساعة</b><p>يتم فحص الملف والتواصل معك لإبلاغك بالنتيجة والخطوة التالية.</p></article>
+          <article class="process"><b>تأكيد الدفعة الأولى</b><p>بعد قبول الملف، يُطلب منك رقم أو وصل إثبات الدفعة الأولى بقيمة 200,000 دج.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section white" id="documents">
+      <div class="container docs-layout">
+        <div class="docs-intro"><div class="kicker">ملف التسجيل</div><h3>حضّر الوثائق المطلوبة مسبقًا</h3><p>تأكد من أن المعلومات والوثائق واضحة وحديثة حتى يسهل فحص الملف.</p><span class="time-chip">مدة دراسة الملف: 48 ساعة</span></div>
+        <div>
+          <div class="doc-list">
+            <div class="doc-item"><span class="doc-icon">01</span><div><b>شهادة ميلاد</b><small>وثيقة الحالة المدنية</small></div></div>
+            <div class="doc-item"><span class="doc-icon">02</span><div><b>بطاقة إقامة</b><small>إثبات عنوان الإقامة</small></div></div>
+            <div class="doc-item"><span class="doc-icon">03</span><div><b>رقم الضمان الاجتماعي</b><small>رقم الانتساب للضمان الاجتماعي</small></div></div>
+            <div class="doc-item"><span class="doc-icon">04</span><div><b>كشف الراتب</b><small>آخر كشف راتب متوفر</small></div></div>
+            <div class="doc-item"><span class="doc-icon">05</span><div><b>كشف الحساب الجاري لآخر 6 أشهر</b><small>كشف حساب بريدي أو بنكي حسب الملف</small></div></div>
+          </div>
+          <div class="important"><b>مهم:</b> بعد دراسة الملف وقبوله خلال مدة 48 ساعة، يتم التواصل معك لطلب رقم أو وصل إثبات الدفعة الأولى المحددة بـ <b>200,000 دج (20 مليون سنتيم)</b>. لا ترسل وثائقك البنكية أو الشخصية في تعليق عام أو إلى جهة غير موثوقة.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">نحن هنا لمساعدتك</div><h2>ابدأ طلب التسجيل</h2></div><p>اترك معلومات التواصل الأساسية، وسيفتح لك واتساب برسالة جاهزة تتضمن اختيارك. لا يتم تخزين البيانات في هذه الصفحة.</p></div>
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>طلب معلومات حول Grande Panda</h3><p>املأ البيانات التالية للانتقال إلى محادثة واتساب.</p>
+            <form id="lead-form">
+              <div class="form-grid">
+                <div class="field"><label for="customer-name">الاسم الكامل</label><input id="customer-name" name="name" placeholder="اكتب اسمك" required></div>
+                <div class="field"><label for="customer-phone">رقم الهاتف</label><input id="customer-phone" name="phone" inputmode="tel" placeholder="05xxxxxxxx" required></div>
+                <div class="field"><label for="customer-city">الولاية والبلدية</label><input id="customer-city" name="city" placeholder="مثال: قسنطينة، الخروب" required></div>
+                <div class="field"><label for="form-model">فئة السيارة</label><select id="form-model"><option value="pop">Grande Panda POP</option><option value="prima">Grande Panda La Prima</option></select></div>
+                <div class="field full"><label for="form-term">مدة التقسيط المطلوبة</label><select id="form-term"><option value="24">24 شهرًا</option><option value="36">36 شهرًا</option><option value="60" selected>60 شهرًا</option><option value="120">120 شهرًا</option></select></div>
+                <div class="field full"><button class="btn" type="submit" style="width:100%">متابعة عبر واتساب <span>←</span></button></div>
+              </div>
+            </form>
+          </div>
+          <aside class="contact-info">
+            <h3>تواصل معنا مباشرة</h3><p>للاستفسار عن السعر، شروط الملف أو تفاصيل الأقساط.</p>
+            <div class="contact-line"><span class="circle">☎</span><div><small>الهاتف / واتساب</small><b dir="ltr">0549 83 80 67</b></div></div>
+            <div class="contact-line"><span class="circle">✉</span><div><small>البريد الإلكتروني</small><b dir="ltr">chinautodz16@gmail.com</b></div></div>
+            <a class="btn" href="https://wa.me/213549838067" target="_blank" rel="noopener">تحدث معنا على واتساب</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-top"><a class="brand" href="#top"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a><span>الهاتف: 0549838067 · البريد: chinautodz16@gmail.com</span></div>
+      <div class="legal">هذه صفحة تعريفية مستقلة للتواصل والاستفسار عن عرض التسجيل والتقسيط، وليست الموقع الرسمي لشركة FIAT ولا تمثلها. أسماء الطرازات والعلامات التجارية تعود لأصحابها. الأسعار المرجعية للفئتين POP وLa Prima مأخوذة من <a class="source-link" href="https://www.fiat.dz/fr/models/grandepanda" target="_blank" rel="noopener">صفحة FIAT الجزائر</a> وقد تتغير؛ يرجى تأكيد السعر والتوفر والشروط النهائية قبل أي التزام. صور السيارة مستضافة على موقع FIAT الرسمي وتستخدم للتعريف بالطراز.</div>
+      <div style="margin-top:14px">© <span id="year">2026</span> FIAT AUTO ALGÉRIE. جميع الحقوق محفوظة.</div>
+    </div>
+  </footer>
+  <div class="mobile-cta"><a class="btn" href="#calculator">احسب قسط Grande Panda الآن <span>←</span></a></div>
+
+  <script>
+    (() => {
+      const models = {
+        pop: { name: 'Grande Panda POP', price: 2949000 },
+        prima: { name: 'Grande Panda La Prima', price: 3299000 }
+      };
+      const downPayment = 200000;
+      let selectedMonths = 60;
+      const modelSelect = document.getElementById('model');
+      const monthlyEl = document.getElementById('monthly');
+      const priceEl = document.getElementById('price-result');
+      const remainingEl = document.getElementById('remaining');
+      const termLabel = document.getElementById('term-label');
+      const waCalc = document.getElementById('calc-whatsapp');
+      const format = n => new Intl.NumberFormat('fr-FR', { maximumFractionDigits: 0 }).format(n) + ' دج';
+      const getCurrent = () => models[modelSelect.value] || models.pop;
+
+      function updateCalculator() {
+        const model = getCurrent();
+        const remaining = model.price - downPayment;
+        const monthly = remaining / selectedMonths;
+        monthlyEl.textContent = format(Math.round(monthly));
+        priceEl.textContent = format(model.price);
+        remainingEl.textContent = format(remaining);
+        termLabel.textContent = `لمدة ${selectedMonths} شهرًا · ${model.name}`;
+        const message = `السلام عليكم، أريد الاستفسار عن تسجيل ${model.name}. السعر المرجعي: ${format(model.price)}، الدفعة الأولى: ${format(downPayment)}، مدة التقسيط: ${selectedMonths} شهرًا، القسط الشهري التقديري: ${format(Math.round(monthly))}.`;
+        waCalc.href = 'https://wa.me/213549838067?text=' + encodeURIComponent(message);
+        document.getElementById('form-model').value = modelSelect.value;
+        document.getElementById('form-term').value = String(selectedMonths);
+      }
+
+      modelSelect.addEventListener('change', () => {
+        document.querySelectorAll('.trim-card').forEach(card => card.classList.remove('active'));
+        const selectedCard = document.getElementById(modelSelect.value === 'prima' ? 'card-prima' : 'card-pop');
+        if (selectedCard) selectedCard.classList.add('active');
+        updateCalculator();
+      });
+
+      document.querySelectorAll('.term-btn').forEach(button => {
+        button.addEventListener('click', () => {
+          selectedMonths = Number(button.dataset.months);
+          document.querySelectorAll('.term-btn').forEach(item => item.classList.toggle('active', item === button));
+          updateCalculator();
+        });
+      });
+
+      document.querySelectorAll('.trim-select').forEach(button => {
+        button.addEventListener('click', () => {
+          modelSelect.value = button.dataset.model;
+          document.getElementById('calculator').scrollIntoView({ behavior: 'smooth' });
+          document.querySelectorAll('.trim-card').forEach(card => card.classList.remove('active'));
+          button.closest('.trim-card').classList.add('active');
+          updateCalculator();
+        });
+      });
+
+      document.getElementById('lead-form').addEventListener('submit', event => {
+        event.preventDefault();
+        const name = document.getElementById('customer-name').value.trim();
+        const phone = document.getElementById('customer-phone').value.trim();
+        const city = document.getElementById('customer-city').value.trim();
+        const model = models[document.getElementById('form-model').value];
+        const months = Number(document.getElementById('form-term').value);
+        const installment = Math.round((model.price - downPayment) / months);
+        const message = `السلام عليكم، أريد التسجيل في عرض ${model.name}.\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالولاية/البلدية: ${city}\nمدة التقسيط: ${months} شهرًا\nالدفعة الأولى: ${format(downPayment)}\nالقسط الشهري التقديري: ${format(installment)}.\nأرجو التواصل معي لمعرفة خطوات الملف.`;
+        window.open('https://wa.me/213549838067?text=' + encodeURIComponent(message), '_blank', 'noopener');
+      });
+
+      document.getElementById('year').textContent = new Date().getFullYear();
+      updateCalculator();
+    })();
+  </script>
+</body>
+</html>
