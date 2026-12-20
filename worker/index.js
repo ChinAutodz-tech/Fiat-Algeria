@@ -9,7 +9,7 @@ function clean(v, max = 160) { return String(v || "").trim().slice(0, max); }
 function safeFileName(v) { return String(v || "document").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80); }
 function sameOrigin(request) {
   const origin = request.headers.get("Origin");
-  return !origin || origin === new URL(request.url).origin;
+  return origin === new URL(request.url).origin;
 }
 async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
@@ -62,7 +62,8 @@ export default {
         if (!name || !/^\+?[0-9\s-]{8,20}$/.test(phone) || !city || !model || ![24,36,48,60,72,84,96,108,120].includes(months) || !consent) return json({ error: "يرجى التأكد من المعلومات والموافقة على معالجة الملف." }, 400);
 
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
-        const ipHash = await sha256(ip + (env.RATE_SALT || "change-this-salt"));
+        if (!env.RATE_SALT) return json({ error: "الخدمة غير مهيأة بعد." }, 503);
+        const ipHash = await sha256(ip + env.RATE_SALT);
         const today = new Date().toISOString().slice(0, 10);
         const count = await env.DB.prepare("SELECT count FROM rate_limits WHERE ip_hash=? AND day=?").bind(ipHash, today).first();
         if (count && count.count >= 5) return json({ error: "تم بلوغ عدد الطلبات المسموح به اليوم. حاول غدًا." }, 429);
