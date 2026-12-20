@@ -27,6 +27,7 @@
     .brand-mark{width:40px;height:40px;border-radius:13px;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:14px;letter-spacing:0;position:relative;overflow:hidden}
     .brand-mark:after{content:"";position:absolute;bottom:0;right:0;left:0;height:4px;background:var(--red)}
     .brand small{display:block;font-size:10px;color:var(--muted);font-weight:500;letter-spacing:1.8px;line-height:1.2}
+    .brand-title{display:block;white-space:nowrap}.algeria-flag{display:inline-block;width:25px;height:17px;vertical-align:-3px;margin-inline-start:7px;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
     .navlinks{display:flex;align-items:center;gap:26px;font-size:13px;color:#464b4e}
     .navlinks a:hover{color:var(--red)}
     .nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:999px;padding:12px 21px;background:var(--red);color:#fff;font-weight:800;font-size:13px;cursor:pointer;transition:.2s ease}
@@ -157,7 +158,19 @@
   <div class="topbar"><div class="container inner"><span><strong>عرض التقسيط الإسلامي:</strong> دفعة أولى 10% · مدة من 24 إلى 120 شهرًا</span><a href="#contact">سجّل طلبك عبر الموقع ←</a></div></div>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top" aria-label="Accueil FIAT AUTO ALGÉRIE"><span class="brand-mark">FA</span><span>FIAT AUTO ALGÉRIE<small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small></span></a>
+      <a class="brand" href="#top" aria-label="FIAT AUTO ALGÉRIE">
+        <span class="brand-mark">FA</span>
+        <span class="brand-title">FIAT AUTO ALGÉRIE
+          <svg class="algeria-flag" viewBox="0 0 60 40" role="img" aria-label="علم الجزائر">
+            <rect width="30" height="40" fill="#006233"/>
+            <rect x="30" width="30" height="40" fill="#fff"/>
+            <circle cx="29" cy="20" r="10" fill="#d21034"/>
+            <circle cx="34" cy="17" r="8" fill="#fff"/>
+            <path d="M39 11 L41.1 16.3 L46.8 16.6 L42.4 20.2 L43.9 25.7 L39 22.6 L34.1 25.7 L35.6 20.2 L31.2 16.6 L36.9 16.3 Z" fill="#d21034"/>
+          </svg>
+          <small>VOTRE MOBILITÉ, NOTRE PRIORITÉ</small>
+        </span>
+      </a>
       <nav class="navlinks" aria-label="القائمة الرئيسية"><a href="#fiat-gallery">صور FIAT</a><a href="#features">مميزات السيارة</a><a href="#versions">Grande Panda</a><a href="#other-models">بقية الطرازات</a><a href="#calculator">حاسبة الأقساط</a><a href="#documents">ملف التسجيل</a></nav>
       <a class="nav-cta" href="#calculator">احسب قسطك <span>←</span></a>
     </div>
