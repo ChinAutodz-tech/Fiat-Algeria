@@ -2,8 +2,8 @@ const MAX_FILE = 8 * 1024 * 1024;
 const ALLOWED = new Set(["application/pdf", "image/jpeg", "image/png"]);
 const REQUIRED = ["birth_certificate", "residence_certificate", "social_security", "salary_slip", "bank_statement"];
 
-function json(data, status = 200) {
-  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" } });
+function json(data, status = 200, extraHeaders = {}) {
+  return new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store", ...extraHeaders } });
 }
 function clean(v, max = 160) { return String(v || "").trim().slice(0, max); }
 function safeFileName(v) { return String(v || "document").replace(/[^a-zA-Z0-9._-]/g, "_").slice(0, 80); }
