@@ -15,26 +15,43 @@ async function sha256(value) {
   const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
   return [...new Uint8Array(digest)].map(x => x.toString(16).padStart(2, "0")).join("");
 }
-async function verifyAccess(request, env) {
-  const domain = String(env.ACCESS_TEAM_DOMAIN || "").replace(/^https?:\/\//, "").replace(/\/$/, "");
-  const aud = String(env.ACCESS_AUD || "");
-  if (!domain || !aud) throw new Error("Access is not configured");
-  const cookie = request.headers.get("Cookie") || "";
-  const token = (cookie.match(/(?:^|; )CF_Authorization=([^;]+)/) || [])[1] || (request.headers.get("Authorization") || "").replace(/^Bearer\s+/i, "");
-  if (!token) throw new Error("Authentication required");
-  const parts = token.split(".");
-  if (parts.length !== 3) throw new Error("Invalid access token");
-  const decode = s => JSON.parse(atob(s.replace(/-/g, "+").replace(/_/g, "/")));
-  const header = decode(parts[0]), payload = decode(parts[1]);
-  if (header.alg !== "RS256" || payload.iss !== `https://${domain}` || !Array.isArray(payload.aud) || !payload.aud.includes(aud) || payload.exp * 1000 < Date.now()) throw new Error("Access token rejected");
-  const certs = await fetch(`https://${domain}/cdn-cgi/access/certs`, { cf: { cacheTtl: 300 } }).then(r => r.json());
-  const jwk = certs.keys.find(k => k.kid === header.kid);
-  if (!jwk) throw new Error("Signing key not found");
-  const key = await crypto.subtle.importKey("jwk", jwk, { name: "RSASSA-PKCS1-v1_5", hash: "SHA-256" }, false, ["verify"]);
-  const input = new TextEncoder().encode(parts[0] + "." + parts[1]);
-  const signature = Uint8Array.from(atob(parts[2].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0));
-  if (!await crypto.subtle.verify("RSASSA-PKCS1-v1_5", key, signature, input)) throw new Error("Invalid access signature");
-  return payload;
+function b64url(bytes) {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+function fromB64url(value) {
+  const base = value.replace(/-/g, "+").replace(/_/g, "/");
+  return Uint8Array.from(atob(base + "=".repeat((4 - base.length % 4) % 4)), c => c.charCodeAt(0));
+}
+async function sessionKey(env) {
+  if (!env.SESSION_SECRET || env.SESSION_SECRET.length < 32) throw new Error("Session secret is not configured");
+  return crypto.subtle.importKey("raw", new TextEncoder().encode(env.SESSION_SECRET), { name: "HMAC", hash: "SHA-256" }, false, ["sign", "verify"]);
+}
+async function makeSession(env) {
+  const payload = b64url(new TextEncoder().encode(JSON.stringify({ exp: Math.floor(Date.now() / 1000) + 28800 })));
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", await sessionKey(env), new TextEncoder().encode(payload)));
+  return payload + "." + b64url(sig);
+}
+async function verifySession(request, env) {
+  try {
+    const cookie = request.headers.get("Cookie") || "";
+    const token = (cookie.match(/(?:^|; )FA_ADMIN_SESSION=([^;]+)/) || [])[1];
+    if (!token) return false;
+    const [payload, signature] = token.split(".");
+    if (!payload || !signature) return false;
+    const key = await sessionKey(env);
+    if (!await crypto.subtle.verify("HMAC", key, fromB64url(signature), new TextEncoder().encode(payload))) return false;
+    const data = JSON.parse(new TextDecoder().decode(fromB64url(payload)));
+    return Number(data.exp) > Math.floor(Date.now() / 1000);
+  } catch { return false; }
+}
+async function passwordMatches(input, expected, salt) {
+  const left = await sha256(input + salt);
+  const right = await sha256(expected + salt);
+  let diff = 0;
+  for (let i = 0; i < left.length; i++) diff |= left.charCodeAt(i) ^ right.charCodeAt(i);
+  return diff === 0;
 }
 function magicOk(type, bytes) {
   if (type === "application/pdf") return bytes[0] === 0x25 && bytes[1] === 0x50 && bytes[2] === 0x44 && bytes[3] === 0x46;
@@ -97,7 +114,27 @@ export default {
     }
 
     if (url.pathname.startsWith("/api/admin/")) {
-      try { await verifyAccess(request, env); } catch (e) { return json({ error: "يجب تسجيل الدخول عبر بوابة الإدارة." }, 401); }
+      if (url.pathname === "/api/admin/login" && request.method === "POST") {
+        try {
+          if (!env.ADMIN_PASSWORD || env.ADMIN_PASSWORD.length < 20 || !env.SESSION_SECRET || !env.RATE_SALT) return json({ error: "إعدادات لوحة الإدارة غير مكتملة." }, 503);
+          const body = await request.json();
+          const password = String(body.password || "");
+          const ip = request.headers.get("CF-Connecting-IP") || "unknown";
+          const ipHash = await sha256(ip + env.RATE_SALT);
+          const today = new Date().toISOString().slice(0, 10);
+          const attempts = await env.DB.prepare("SELECT attempts FROM admin_login_limits WHERE ip_hash=? AND day=?").bind(ipHash, today).first();
+          if (attempts && attempts.attempts >= 5) return json({ error: "تم إيقاف محاولات الدخول لهذا اليوم. حاول غدًا." }, 429);
+          const ok = await passwordMatches(password, env.ADMIN_PASSWORD, env.SESSION_SECRET);
+          if (!ok) {
+            await env.DB.prepare("INSERT INTO admin_login_limits (ip_hash,day,attempts) VALUES (?,?,1) ON CONFLICT(ip_hash,day) DO UPDATE SET attempts=attempts+1").bind(ipHash, today).run();
+            return json({ error: "كلمة المرور غير صحيحة." }, 401);
+          }
+          await env.DB.prepare("DELETE FROM admin_login_limits WHERE ip_hash=? AND day=?").bind(ipHash, today).run();
+          const token = await makeSession(env);
+          return json({ ok: true }, 200, { "Set-Cookie": "FA_ADMIN_SESSION=" + token + "; HttpOnly; Secure; SameSite=Strict; Path=/admin; Max-Age=28800" });
+        } catch { return json({ error: "تعذر تسجيل الدخول حاليًا." }, 500); }
+      }
+      if (!await verifySession(request, env)) return json({ error: "يرجى تسجيل الدخول إلى لوحة الإدارة." }, 401);
       if (url.pathname === "/api/admin/leads" && request.method === "GET") {
         const rows = await env.DB.prepare("SELECT id,name,phone,city,model,months,status,created_at FROM applications ORDER BY created_at DESC LIMIT 300").all();
         return json({ applications: rows.results || [] });
