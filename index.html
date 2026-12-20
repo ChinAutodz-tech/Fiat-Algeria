@@ -82,7 +82,7 @@
     .field{margin-bottom:24px}.field label{font-weight:800;font-size:13px;display:block;margin-bottom:9px}
     .field select,.field input{width:100%;border:1px solid #dfe2dd;border-radius:12px;padding:13px 14px;background:#fafbf9;outline:none;color:var(--ink)}
     .field select:focus,.field input:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(228,59,54,.09)}
-    .term-options{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .term-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
     .term-btn{border:1px solid var(--line);background:#fafbf9;border-radius:12px;padding:12px 4px;font-weight:800;cursor:pointer;color:#565d60;font-size:12px}
     .term-btn.active{background:var(--ink);color:#fff;border-color:var(--ink)}
     .muted-note{color:var(--muted);font-size:10px;margin:8px 0 0}
@@ -240,7 +240,7 @@
         <div class="calc-wrap">
           <div class="calc-panel">
             <div class="field"><label for="model">اختر فئة السيارة</label><select id="model"><option value="pop">Grande Panda POP — 2,749,000 دج</option><option value="prima">Grande Panda La Prima — 3,149,000 دج</option><option value="tipo">Tipo 1.4 — 2,699,000 دج</option><option value="tipo-city">Tipo City 1.4 — 2,819,000 دج</option><option value="tipo-life">Tipo Life 1.4 — 2,919,000 دج</option><option value="500-cult">Fiat 500 Cult LOCAL — 2,179,000 دج</option><option value="500-dolcevita">Fiat 500 Dolcevita LOCAL — 2,359,000 دج</option><option value="doblo">Doblò Panorama Street — 3,869,000 دج</option></select></div>
-            <div class="field"><label>مدة التقسيط</label><div class="term-options" role="group" aria-label="مدة التقسيط"><button class="term-btn" data-months="24" type="button">24</button><button class="term-btn" data-months="36" type="button">36</button><button class="term-btn" data-months="48" type="button">48</button><button class="term-btn" data-months="60" type="button">60</button><button class="term-btn" data-months="72" type="button">72</button><button class="term-btn" data-months="84" type="button">84</button><button class="term-btn" data-months="96" type="button">96</button><button class="term-btn" data-months="108" type="button">108</button><button class="term-btn" data-months="120" type="button">120</button></div></div>
+            <div class="field"><label>مدة التقسيط</label><div class="term-options" role="group" aria-label="مدة التقسيط"><button class="term-btn" data-months="24" type="button">24</button><button class="term-btn" data-months="36" type="button">36</button><button class="term-btn" data-months="48" type="button">48</button><button class="term-btn active" data-months="60" type="button">60</button><button class="term-btn" data-months="72" type="button">72</button><button class="term-btn" data-months="84" type="button">84</button><button class="term-btn" data-months="96" type="button">96</button><button class="term-btn" data-months="108" type="button">108</button><button class="term-btn" data-months="120" type="button">120</button></div></div>
             <div class="field"><label for="downpayment">الدفعة الأولى · 10%</label><input id="downpayment" type="text" value="274,900 دج" readonly aria-readonly="true"><p class="muted-note">تُحسب تلقائيًا على أساس 10% من سعر السيارة المختارة.</p></div>
           </div>
           <div class="result-panel" aria-live="polite">
