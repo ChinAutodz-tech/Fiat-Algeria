@@ -112,7 +112,7 @@
     .contact-card h3{font-size:21px;margin:0 0 6px}.contact-card>p{font-size:11px;color:var(--muted);margin:0 0 22px}
     .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
     .form-grid .field{margin:0}.form-grid .full{grid-column:1/-1}
-    .form-grid label{font-size:11px}.form-grid input,.form-grid select{font-size:12px;padding:12px}
+    .form-grid label{font-size:11px}.form-grid input,.form-grid select{font-size:12px;padding:12px}.form-grid input[type=file]{background:#fafbf9;border:1px dashed #cfd2cd}.success-note{color:#176b4b;font-size:12px;font-weight:800}
     .contact-info{background:var(--ink);color:#fff;border-radius:var(--radius);padding:30px}
     .contact-info h3{font-size:23px;margin:0 0 8px}.contact-info>p{font-size:12px;color:#c1c7c4;margin:0 0 25px}
     .contact-line{display:flex;gap:13px;align-items:center;padding:15px 0;border-top:1px solid rgba(255,255,255,.12)}
@@ -280,7 +280,7 @@
 
     <section class="section contact-section" id="contact">
       <div class="container">
-        <div class="section-head"><div><div class="kicker">نحن هنا لمساعدتك</div><h2>ابدأ طلب التسجيل</h2></div><p>اترك معلومات التواصل الأساسية، وسيفتح لك واتساب برسالة جاهزة تتضمن اختيارك. لا يتم تخزين البيانات في هذه الصفحة.</p></div>
+        <div class="section-head"><div><div class="kicker">نحن هنا لمساعدتك</div><h2>ابدأ طلب التسجيل</h2></div><p>أدخل معلوماتك وأرفق الوثائق المطلوبة لإرسال طلبك بشكل آمن. ستظهر لك رسالة تأكيد بعد الاستلام.</p></div>
         <div class="contact-grid">
           <div class="contact-card">
             <h3>طلب معلومات حول Grande Panda</h3><p>املأ البيانات التالية للانتقال إلى محادثة واتساب.</p>
@@ -290,8 +290,14 @@
                 <div class="field"><label for="customer-phone">رقم الهاتف</label><input id="customer-phone" name="phone" inputmode="tel" placeholder="05xxxxxxxx" required></div>
                 <div class="field"><label for="customer-city">الولاية والبلدية</label><input id="customer-city" name="city" placeholder="مثال: قسنطينة، الخروب" required></div>
                 <div class="field"><label for="form-model">فئة السيارة</label><select id="form-model"><option value="pop">Grande Panda POP</option><option value="prima">Grande Panda La Prima</option><option value="tipo">Tipo 1.4</option><option value="tipo-city">Tipo City 1.4</option><option value="tipo-life">Tipo Life 1.4</option><option value="500-cult">Fiat 500 Cult LOCAL</option><option value="500-dolcevita">Fiat 500 Dolcevita LOCAL</option><option value="doblo">Doblò Panorama Street</option></select></div>
-                <div class="field full"><label for="form-term">مدة التقسيط المطلوبة</label><select id="form-term"><option value="24">24 شهرًا</option><option value="36">36 شهرًا</option><option value="48">48 شهرًا</option><option value="60" selected>60 شهرًا</option><option value="72">72 شهرًا</option><option value="84">84 شهرًا</option><option value="96">96 شهرًا</option><option value="108">108 أشهر</option><option value="120">120 شهرًا</option></select></div>
-                <div class="field full"><button class="btn" type="submit" style="width:100%">متابعة عبر واتساب <span>←</span></button></div>
+                <div class="field full"><label for="form-term">مدة التقسيط المطلوبة</label><select id="form-term" name="months"><option value="24">24 شهرًا</option><option value="36">36 شهرًا</option><option value="48">48 شهرًا</option><option value="60" selected>60 شهرًا</option><option value="72">72 شهرًا</option><option value="84">84 شهرًا</option><option value="96">96 شهرًا</option><option value="108">108 أشهر</option><option value="120">120 شهرًا</option></select></div>
+                <div class="field full"><label for="doc-birth">شهادة الميلاد (PDF أو JPG أو PNG)</label><input id="doc-birth" type="file" name="birth_certificate" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+                <div class="field full"><label for="doc-residence">شهادة الإقامة</label><input id="doc-residence" type="file" name="residence_certificate" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+                <div class="field full"><label for="doc-social">وثيقة رقم الضمان الاجتماعي</label><input id="doc-social" type="file" name="social_security" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+                <div class="field full"><label for="doc-salary">كشف الراتب</label><input id="doc-salary" type="file" name="salary_slip" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+                <div class="field full"><label for="doc-bank">كشف الحساب الجاري لآخر 6 أشهر</label><input id="doc-bank" type="file" name="bank_statement" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+                <div class="field full"><label style="display:flex;gap:9px;align-items:flex-start;font-weight:500"><input type="checkbox" name="consent" value="yes" required style="width:auto;margin-top:5px"><span>أوافق على إرسال الوثائق والبيانات لمعالجة طلب التسجيل.</span></label></div>
+                <div class="field full"><p id="upload-status" role="status" aria-live="polite" class="muted-note">الملفات المقبولة: PDF أو JPG أو PNG، بحد أقصى 8MB لكل وثيقة.</p><button class="btn" id="submit-application" type="submit" style="width:100%">إرسال الطلب والوثائق <span>←</span></button></div>
               </div>
             </form>
           </div>
@@ -381,17 +387,36 @@
         });
       });
 
-      document.getElementById('lead-form').addEventListener('submit', event => {
+      document.getElementById('lead-form').addEventListener('submit', async event => {
         event.preventDefault();
-        const name = document.getElementById('customer-name').value.trim();
-        const phone = document.getElementById('customer-phone').value.trim();
-        const city = document.getElementById('customer-city').value.trim();
+        const form = event.currentTarget;
+        const status = document.getElementById('upload-status');
+        const submit = document.getElementById('submit-application');
+        const formData = new FormData(form);
         const model = models[document.getElementById('form-model').value];
-        const months = Number(document.getElementById('form-term').value);
-        const downPayment = Math.round(model.price * downPaymentRate);
-        const installment = Math.round((model.price - downPayment) / months);
-        const message = `السلام عليكم، أريد التسجيل في عرض ${model.name}.\nالاسم: ${name}\nرقم الهاتف: ${phone}\nالولاية/البلدية: ${city}\nمدة التقسيط: ${months} شهرًا\nالدفعة الأولى 10%: ${format(downPayment)}\nالقسط الشهري التقديري: ${format(installment)}.\nأرجو التواصل معي لمعرفة خطوات الملف.`;
-        window.open('https://wa.me/213549838067?text=' + encodeURIComponent(message), '_blank', 'noopener');
+        formData.set('model', model.name);
+        formData.set('months', document.getElementById('form-term').value);
+        for (const field of ['birth_certificate','residence_certificate','social_security','salary_slip','bank_statement']) {
+          const file = formData.get(field);
+          if (!file || !file.size) { status.textContent = 'يرجى إرفاق الوثائق الخمسة قبل الإرسال.'; return; }
+          if (file.size > 8 * 1024 * 1024) { status.textContent = 'حجم كل وثيقة يجب ألا يتجاوز 8MB.'; return; }
+        }
+        submit.disabled = true;
+        submit.textContent = 'جار إرسال الطلب والوثائق…';
+        status.textContent = 'يرجى إبقاء الصفحة مفتوحة حتى اكتمال الإرسال.';
+        try {
+          const response = await fetch('/api/register', { method: 'POST', body: formData, cache: 'no-store' });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'تعذر إرسال الطلب.');
+          status.textContent = 'تم استلام طلبك بنجاح. رقم الملف: ' + result.reference;
+          status.className = 'success-note';
+          form.reset();
+        } catch (error) {
+          status.textContent = error.message || 'حدث خطأ. حاول مرة أخرى.';
+        } finally {
+          submit.disabled = false;
+          submit.innerHTML = 'إرسال الطلب والوثائق <span>←</span>';
+        }
       });
 
       document.getElementById('year').textContent = new Date().getFullYear();
