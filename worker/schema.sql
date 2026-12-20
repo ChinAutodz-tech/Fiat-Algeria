@@ -16,3 +16,10 @@ CREATE TABLE IF NOT EXISTS rate_limits (
   count INTEGER NOT NULL DEFAULT 0,
   PRIMARY KEY (ip_hash, day)
 );
+
+CREATE TABLE IF NOT EXISTS admin_login_limits (
+  ip_hash TEXT NOT NULL,
+  day TEXT NOT NULL,
+  attempts INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (ip_hash, day)
+);
