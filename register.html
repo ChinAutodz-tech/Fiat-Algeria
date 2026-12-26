@@ -21,13 +21,16 @@
 <div class="field full"><label for="name">الاسم الكامل</label><input id="name" name="name" autocomplete="name" maxlength="100" required placeholder="الاسم واللقب"></div>
 <div class="field"><label for="phone">رقم الهاتف</label><input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="24" required placeholder="05xxxxxxxx"></div>
 <div class="field"><label for="city">الولاية والبلدية</label><input id="city" name="city" autocomplete="address-level2" maxlength="100" required placeholder="مثال: قسنطينة، الخروب"></div>
+<div class="field"><label for="agent">الوكيل (اختياري)</label><input id="agent" name="agent" maxlength="100" placeholder="اسم الوكيل"></div>
+<div class="field"><label for="trade-name">الإسم التجاري (اختياري)</label><input id="trade-name" name="trade-name" autocomplete="organization" maxlength="100" placeholder="الإسم التجاري"></div>
+<div class="field full"><label for="commercial-register">السجل التجاري (اختياري)</label><input id="commercial-register" name="commercial-register" maxlength="100" placeholder="رقم السجل التجاري"></div>
 </div>
 <h2 class="subhead">السيارة ومدة التقسيط المطلوبة</h2>
 <div class="form-grid">
 <div class="field full"><label for="model">اختر السيارة</label><select id="model" name="model"><option value="pop">Grande Panda POP</option><option value="prima">Grande Panda La Prima</option><option value="tipo">Tipo 1.4</option><option value="tipo-city">Tipo City 1.4</option><option value="tipo-life">Tipo Life 1.4</option><option value="500-cult">Fiat 500 Cult LOCAL</option><option value="500-dolcevita">Fiat 500 Dolcevita LOCAL</option><option value="doblo-cult">Doblò Panorama Cult</option><option value="doblo-club">Doblò Panorama Club</option><option value="doblo-gpl">Doblò Panorama GPL</option><option value="doblo-street-16">Doblò Panorama Street — 16 بوصة</option><option value="doblo-street-17">Doblò Panorama Street — 17 بوصة</option></select></div>
 <div class="field full"><label for="months">المدة المرغوبة</label><select id="months" name="months"><option value="24">24 شهرًا</option><option value="36">36 شهرًا</option><option value="48">48 شهرًا</option><option value="60" selected>60 شهرًا</option><option value="72">72 شهرًا</option><option value="84">84 شهرًا</option><option value="96">96 شهرًا</option><option value="108">108 أشهر</option><option value="120">120 شهرًا</option></select></div>
 </div>
-<label class="consent"><input type="checkbox" id="consent" required><span>أوافق على مشاركة بيانات التواصل واختيار السيارة والمدة مع الرقم <bdi>0549 83 80 67</bdi> عبر واتساب لغرض الاستفسار. يمكنني مراجعة الرسالة قبل إرسالها.</span></label>
+<label class="consent"><input type="checkbox" id="consent" required><span>أوافق على مشاركة بيانات التواصل والبيانات التجارية الاختيارية واختيار السيارة والمدة مع الرقم <bdi>0549 83 80 67</bdi> عبر واتساب لغرض الاستفسار. يمكنني مراجعة الرسالة قبل إرسالها.</span></label>
 <button class="submit" id="submit" type="submit" disabled>تأكيد ومتابعة عبر واتساب <span aria-hidden="true">←</span></button>
 <p class="status" id="status" role="status" aria-live="polite"></p>
 <a id="continue" class="continue" hidden target="_blank" rel="noopener noreferrer">فتح واتساب يدويًا</a>
@@ -58,7 +61,8 @@
    if(!/^(?:0|\+213|213|00213)[567][0-9]{8}$/.test(p)){phone.setCustomValidity("يرجى إدخال رقم هاتف جزائري صحيح.");phone.reportValidity();return}
    const name=document.getElementById("name").value.trim(), city=document.getElementById("city").value.trim();
    if(!name||!city){status.textContent="يرجى إكمال الاسم والولاية والبلدية.";return}
-   const message=["السلام عليكم، أريد الاستفسار عن التسجيل الأولي للسيارات.","الاسم: "+name,"الهاتف: "+p,"الولاية والبلدية: "+city,"السيارة: "+model.selectedOptions[0].textContent,"مدة التقسيط: "+months.value+" شهرًا"].join("\n");
+   const optionalFields=[["agent","الوكيل"],["trade-name","الإسم التجاري"],["commercial-register","السجل التجاري"]].map(([id,label])=>[label,document.getElementById(id).value.trim()]).filter(([,value])=>value).map(([label,value])=>label+": "+value);
+   const message=["السلام عليكم، أريد الاستفسار عن التسجيل الأولي للسيارات.","الاسم: "+name,"الهاتف: "+p,"الولاية والبلدية: "+city,...optionalFields,"السيارة: "+model.selectedOptions[0].textContent,"مدة التقسيط: "+months.value+" شهرًا"].join("\n");
    const url="https://wa.me/213549838067?text="+encodeURIComponent(message);
    link.href=url;link.hidden=false;status.textContent="تم تجهيز الرسالة. لم تُرسل بعد؛ راجعها واضغط إرسال داخل واتساب.";
    link.click();
