@@ -76,6 +76,9 @@ export default {
         const model = clean(form.get("model"), 80);
         const months = Number(form.get("months"));
         const consent = form.get("consent") === "yes";
+        const agent = clean(form.get("agent"), 100);
+        const tradeName = clean(form.get("trade-name"), 100);
+        const commercialRegister = clean(form.get("commercial-register"), 100);
         if (!name || !/^\+?[0-9\s-]{8,20}$/.test(phone) || !city || !model || ![24,36,48,60,72,84,96,108,120].includes(months) || !consent) return json({ error: "يرجى التأكد من المعلومات والموافقة على معالجة الملف." }, 400);
 
         const ip = request.headers.get("CF-Connecting-IP") || "unknown";
@@ -96,7 +99,7 @@ export default {
 
         const id = crypto.randomUUID();
         const created = new Date().toISOString();
-        const keys = {};
+        const keys = { _meta: { agent, tradeName, commercialRegister } };
         for (const field of REQUIRED) {
           const item = files[field];
           const key = `applications/${id}/${field}-${safeFileName(item.file.name)}`;
@@ -136,8 +139,9 @@ export default {
       }
       if (!await verifySession(request, env)) return json({ error: "يرجى تسجيل الدخول إلى لوحة الإدارة." }, 401);
       if (url.pathname === "/api/admin/leads" && request.method === "GET") {
-        const rows = await env.DB.prepare("SELECT id,name,phone,city,model,months,status,created_at FROM applications ORDER BY created_at DESC LIMIT 300").all();
-        return json({ applications: rows.results || [] });
+        const rows = await env.DB.prepare("SELECT id,name,phone,city,model,months,status,created_at,documents_json FROM applications ORDER BY created_at DESC LIMIT 300").all();
+        const applications = (rows.results || []).map(row => { let extras = {}; try { extras = JSON.parse(row.documents_json || "{}")._meta || {}; } catch {} const { documents_json, ...safe } = row; return { ...safe, extras }; });
+        return json({ applications });
       }
       if (url.pathname === "/api/admin/status" && request.method === "PATCH") {
         const body = await request.json();
